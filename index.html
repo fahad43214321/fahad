@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Live SMS Stream — Fahad Developer</title>
-    <!-- Modern Inter Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -21,10 +20,9 @@
             --text-secondary: #94a3b8;
             --text-tertiary: #64748b;
             --accent-blue: #3b82f6;
-            --accent-blue-glow: rgba(59, 130, 246, 0.25);
             --accent-green: #10b981;
             --accent-rose: #f43f5e;
-            --accent-rose-glow: rgba(244, 63, 94, 0.25);
+            --rose-glow: rgba(244, 63, 94, 0.4);
         }
 
         * {
@@ -45,7 +43,6 @@
             align-items: center;
         }
 
-        /* Subtle Background Atmosphere */
         body::before {
             content: '';
             position: fixed;
@@ -66,7 +63,7 @@
             z-index: 1;
         }
 
-        /* ================= AUTH / PIN OVERLAY ================= */
+        /* ================= AUTH OVERLAY ================= */
         #authOverlay {
             position: fixed;
             inset: 0;
@@ -120,7 +117,6 @@
         }
 
         .pin-box {
-            position: relative;
             margin-bottom: 16px;
         }
 
@@ -141,7 +137,7 @@
 
         .pin-input:focus {
             border-color: var(--accent-blue);
-            box-shadow: 0 0 0 4px var(--accent-blue-glow);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
         }
 
         .btn-auth {
@@ -248,12 +244,6 @@
             font-weight: 800;
         }
 
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
         .btn-lock {
             background: var(--surface-secondary);
             border: 1px solid var(--border-subtle);
@@ -332,11 +322,11 @@
             100% { transform: scale(0.9); opacity: 0.5; }
         }
 
-        /* ================= SMS FEED ================= */
+        /* ================= SMS FEED & CARDS ================= */
         .sms-feed {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .sms-row {
@@ -344,7 +334,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
             padding: 16px 20px;
-            transition: border-color 0.2s, background 0.2s, transform 0.2s;
+            transition: all 0.25s ease;
             position: relative;
         }
 
@@ -353,16 +343,23 @@
             background: var(--surface-secondary);
         }
 
-        /* New Entry Highlighting */
+        /* 🔥 নতুন মেসেজের স্পেশাল গ্লোয়িং লুক 🔥 */
         .sms-row.is-new {
-            border-color: rgba(244, 63, 94, 0.4);
-            background: linear-gradient(180deg, rgba(244, 63, 94, 0.06) 0%, var(--surface-primary) 100%);
-            animation: slideInDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1.5px solid var(--accent-rose) !important;
+            background: linear-gradient(180deg, rgba(244, 63, 94, 0.12) 0%, rgba(17, 19, 26, 0.95) 100%) !important;
+            box-shadow: 0 0 25px var(--rose-glow), 0 8px 30px rgba(0, 0, 0, 0.5) !important;
+            animation: newSlideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        @keyframes slideInDown {
-            from { opacity: 0; transform: translateY(-16px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes newSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .sms-header-line {
@@ -375,7 +372,7 @@
         .sender-tag {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .sender-id {
@@ -386,16 +383,33 @@
             letter-spacing: -0.02em;
         }
 
-        .tag-new {
+        /* 🔴 NEW SMS BLINKING BADGE */
+        .tag-new-pulse {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             background: var(--accent-rose);
             color: #ffffff;
-            font-size: 9.5px;
+            font-size: 10px;
             font-weight: 800;
             letter-spacing: 0.08em;
-            padding: 2px 6px;
-            border-radius: 4px;
+            padding: 3px 8px;
+            border-radius: 5px;
             text-transform: uppercase;
-            box-shadow: 0 0 10px var(--accent-rose-glow);
+            box-shadow: 0 0 12px var(--rose-glow);
+            animation: badgeBlink 1.4s infinite alternate;
+        }
+
+        .badge-radar-dot {
+            width: 5px;
+            height: 5px;
+            background-color: #ffffff;
+            border-radius: 50%;
+        }
+
+        @keyframes badgeBlink {
+            from { opacity: 0.85; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1.04); }
         }
 
         .meta-group {
@@ -427,9 +441,9 @@
         }
 
         .sms-content {
-            font-size: 13.5px;
-            line-height: 1.55;
-            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e2e8f0;
             word-break: break-word;
             white-space: pre-wrap;
         }
@@ -441,7 +455,6 @@
             font-size: 13px;
         }
 
-        /* Mobile Adjustments */
         @media (max-width: 640px) {
             .top-navbar {
                 flex-direction: column;
@@ -455,7 +468,7 @@
             .sms-header-line {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 6px;
+                gap: 8px;
             }
             .meta-group {
                 width: 100%;
@@ -466,7 +479,7 @@
 </head>
 <body>
 
-<!-- ================= ACCESS LOCK SCREEN ================= -->
+<!-- AUTH OVERLAY -->
 <div id="authOverlay">
     <div class="auth-card">
         <img src="https://i.ibb.co/Z6V21k6f/fahad.jpg" alt="Fahad" class="auth-avatar">
@@ -481,9 +494,8 @@
     </div>
 </div>
 
-<!-- ================= MAIN DASHBOARD ================= -->
+<!-- MAIN DASHBOARD -->
 <div class="container" id="appInterface" style="display: none;">
-    <!-- TOP DEVELOPER BAR -->
     <header class="top-navbar">
         <div class="dev-wrapper">
             <div class="dev-avatar-container">
@@ -510,7 +522,6 @@
         </div>
     </header>
 
-    <!-- FEED STATUS HEADER -->
     <div class="terminal-header">
         <div class="terminal-title">
             <h2>Live Inbox</h2>
@@ -518,13 +529,13 @@
         </div>
         <div class="live-indicator">
             <div class="live-dot"></div>
-            <span>Syncing</span>
+            <span>Syncing Realtime</span>
         </div>
     </div>
 
-    <!-- FEED LIST -->
+    <!-- FEED CONTAINER (আগের লিস্ট কখনই ডিলিট হবে না) -->
     <main class="sms-feed" id="smsFeed">
-        <div class="state-empty">Establishing connection to secure server...</div>
+        <div class="state-empty">Connecting to real-time server...</div>
     </main>
 </div>
 
@@ -534,6 +545,24 @@
     const seenRecords = new Set();
     let initialSync = true;
     let syncInterval = null;
+
+    // নতুন মেসেজ আসলে অটোমেটিক হালকা নোটিফিকেশন সাউন্ড
+    function playBeep() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.15);
+            gain.gain.setValueAtTime(0.12, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.25);
+        } catch (e) {}
+    }
 
     // PIN Authentication
     function authenticate() {
@@ -559,7 +588,7 @@
         document.getElementById('appInterface').style.display = 'block';
         fetchEvents();
         if (!syncInterval) {
-            syncInterval = setInterval(fetchEvents, 3000);
+            syncInterval = setInterval(fetchEvents, 3000); // ৩ সেকেন্ড পর পর কোনো ফ্লিকার ছাড়া ব্যাকগ্রাউন্ড সিঙ্ক
         }
     }
 
@@ -568,12 +597,11 @@
         window.location.reload();
     }
 
-    // Auto-restore session if previously unlocked
     if (sessionStorage.getItem('portal_auth') === 'authenticated') {
         revealDashboard();
     }
 
-    // Data Sync
+    // DATA SYNC — আগের লিস্ট মুছে না ফেলে শুধু নতুন এসএমএস উপরে যুক্ত করা
     async function fetchEvents() {
         try {
             const res = await fetch(ENDPOINT_URL);
@@ -581,16 +609,17 @@
 
             if (!Array.isArray(data)) return;
 
-            // Sort newest first by ID
+            // আইডি অনুযায়ী সর্ট করা
             data.sort((a, b) => parseInt(b.id) - parseInt(a.id));
 
             const feed = document.getElementById('smsFeed');
             document.getElementById('messageCounter').innerText = `${data.length} events`;
 
+            // প্রথমবার পেজ ওপেন হলে সব লোড হবে (সাধারণ লুক)
             if (initialSync) {
                 feed.innerHTML = '';
                 if (data.length === 0) {
-                    feed.innerHTML = '<div class="state-empty">No inbound records located.</div>';
+                    feed.innerHTML = '<div class="state-empty">No inbound records found.</div>';
                 } else {
                     data.forEach(item => {
                         seenRecords.add(String(item.id));
@@ -599,13 +628,19 @@
                 }
                 initialSync = false;
             } else {
-                // Filter only new items
+                // পরবর্তীতে শুধু নতুন এসএমএস চেক করবে (আগের লিস্ট অক্ষত রেখে)
                 const unread = data.filter(item => !seenRecords.has(String(item.id)));
+
                 if (unread.length > 0) {
+                    playBeep(); // নোটিফিকেশন সাউন্ড বাজবে
+
+                    // ওল্ড থেকে নিউ সর্ট করে পুশ যাতে সবচেয়ে লেটেস্ট সবার শীর্ষে থাকে
                     unread.sort((a, b) => parseInt(a.id) - parseInt(b.id));
+
                     unread.forEach(item => {
                         seenRecords.add(String(item.id));
-                        feed.prepend(renderCard(item, true));
+                        // prepend ব্যবহার করায় আগের লিস্টের উপরে নতুন মেসেজটি গ্লো নিয়ে বসবে
+                        feed.prepend(renderCard(item, true)); 
                     });
                 }
             }
@@ -626,7 +661,7 @@
             <div class="sms-header-line">
                 <div class="sender-tag">
                     <span class="sender-id">${sender}</span>
-                    ${isFresh ? '<span class="tag-new">NEW</span>' : ''}
+                    ${isFresh ? '<span class="tag-new-pulse"><span class="badge-radar-dot"></span>NEW SMS</span>' : ''}
                 </div>
                 <div class="meta-group">
                     <span class="sms-timestamp">${timestamp}</span>
